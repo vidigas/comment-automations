@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 542" width="1100" height="542" role="img" aria-labelledby="title desc"><title id="title">Run state machine</title><desc id="desc">A matching comment starts a running run. Running can wait, complete or fail. A waiting run resumes on a valid answer, expires on its deadline, or fails if the question cannot be sent.</desc><defs>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#728196"/></marker>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#649aff"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#48c4b6"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71cf8a"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#efb75f"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f0838c"/></marker>
+</defs>
+<rect x="1" y="1" width="1098" height="540" rx="18" fill="#11161c" stroke="#34414e" stroke-width="1.5"/>
+<rect x="282" y="22" width="260" height="50" rx="10" fill="#1a222c" stroke="#728196" stroke-width="1.8"/>
+<text x="412.0" y="55.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#e9eef5" text-anchor="middle" font-weight="650">Matching comment</text>
+<path d="M412 72 V99" fill="none" stroke="#728196" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="282" y="100" width="260" height="64" rx="10" fill="#182b46" stroke="#649aff" stroke-width="1.8"/>
+<text x="412.0" y="140.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="25" fill="#e9eef5" text-anchor="middle" font-weight="650">running</text>
+<rect x="282" y="302" width="260" height="64" rx="10" fill="#342a1a" stroke="#efb75f" stroke-width="1.8"/>
+<text x="412.0" y="342.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="25" fill="#e9eef5" text-anchor="middle" font-weight="650">waiting</text>
+<rect x="282" y="451" width="260" height="64" rx="10" fill="#1a222c" stroke="#728196" stroke-width="1.8"/>
+<text x="412.0" y="491.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="25" fill="#e9eef5" text-anchor="middle" font-weight="650">expired</text>
+<rect x="816" y="100" width="248" height="64" rx="10" fill="#19352a" stroke="#71cf8a" stroke-width="1.8"/>
+<text x="940.0" y="140.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="25" fill="#e9eef5" text-anchor="middle" font-weight="650">completed</text>
+<rect x="816" y="302" width="248" height="64" rx="10" fill="#3b232c" stroke="#f0838c" stroke-width="1.8"/>
+<text x="940.0" y="342.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="25" fill="#e9eef5" text-anchor="middle" font-weight="650">failed</text>
+<path d="M350 164 V302" fill="none" stroke="#efb75f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<text x="333" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" fill="#efb75f" text-anchor="end" font-weight="500">Next step</text>
+<text x="333" y="245" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" fill="#efb75f" text-anchor="end" font-weight="500">is a wait</text>
+<path d="M474 302 V164" fill="none" stroke="#649aff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="491" y="223" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" fill="#649aff" text-anchor="start" font-weight="500">Valid</text>
+<text x="491" y="245" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" fill="#649aff" text-anchor="start" font-weight="500">answer</text>
+<path d="M542 132 H816" fill="none" stroke="#71cf8a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#green)"/>
+<text x="679" y="119" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" fill="#71cf8a" text-anchor="middle" font-weight="500">No steps left</text>
+<path d="M542 157 H760 V211 H948 V302" fill="none" stroke="#f0838c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<text x="854" y="198" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18" fill="#f0838c" text-anchor="middle" font-weight="500">Message send failed</text>
+<path d="M542 334 H816" fill="none" stroke="#f0838c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#red)"/>
+<text x="679" y="321" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#f0838c" text-anchor="middle" font-weight="500">Question send failed</text>
+<path d="M412 366 V451" fill="none" stroke="#728196" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<text x="428" y="417" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" fill="#a4b0bf" text-anchor="start" font-weight="500">Deadline passed</text>
+</svg>

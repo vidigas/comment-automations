@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1210 702" width="1210" height="702" role="img" aria-labelledby="title desc"><title id="title">Data model</title><desc id="desc">Automation definitions are versioned. Runs reference immutable versions and trigger events. Each run has waits and actions. Messages can claim one wait. Account limits track rate limit expiry per account.</desc><defs>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#728196"/></marker>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#649aff"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#48c4b6"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71cf8a"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#efb75f"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f0838c"/></marker>
+</defs>
+<rect x="1" y="1" width="1208" height="700" rx="18" fill="#11161c" stroke="#34414e" stroke-width="1.5"/>
+<rect x="24" y="22" width="325" height="174" rx="9" fill="#1a222c" stroke="#649aff" stroke-width="1.7"/>
+<rect x="25" y="23" width="323" height="48" rx="8" fill="#202c3b" stroke="none" stroke-width="0"/>
+<text x="39" y="53" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" fill="#e9eef5" text-anchor="start" font-weight="650">automations</text>
+<text x="39" y="92" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">id</text>
+<text x="334" y="92" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">PK</text>
+<text x="39" y="119" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">account_id</text>
+<text x="39" y="146" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">status</text>
+<text x="39" y="173" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">current_version_id</text>
+<text x="334" y="173" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">FK</text>
+<rect x="24" y="272" width="325" height="201" rx="9" fill="#1a222c" stroke="#649aff" stroke-width="1.7"/>
+<rect x="25" y="273" width="323" height="48" rx="8" fill="#202c3b" stroke="none" stroke-width="0"/>
+<text x="39" y="303" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" fill="#e9eef5" text-anchor="start" font-weight="650">automation_versions</text>
+<text x="39" y="342" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">id</text>
+<text x="334" y="342" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">PK</text>
+<text x="39" y="369" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">automation_id</text>
+<text x="334" y="369" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">FK</text>
+<text x="39" y="396" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">version</text>
+<text x="39" y="423" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">trigger</text>
+<text x="334" y="423" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">JSONB</text>
+<text x="39" y="450" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">steps</text>
+<text x="334" y="450" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">JSONB</text>
+<rect x="24" y="552" width="325" height="120" rx="9" fill="#1a222c" stroke="#48c4b6" stroke-width="1.7"/>
+<rect x="25" y="553" width="323" height="48" rx="8" fill="#1c3031" stroke="none" stroke-width="0"/>
+<text x="39" y="583" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" fill="#e9eef5" text-anchor="start" font-weight="650">account_limits</text>
+<text x="39" y="622" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">account_id</text>
+<text x="334" y="622" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#48c4b6" text-anchor="end" font-weight="650">PK</text>
+<text x="39" y="649" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">expires_at</text>
+<rect x="442" y="22" width="325" height="174" rx="9" fill="#1a222c" stroke="#649aff" stroke-width="1.7"/>
+<rect x="443" y="23" width="323" height="48" rx="8" fill="#202c3b" stroke="none" stroke-width="0"/>
+<text x="457" y="53" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" fill="#e9eef5" text-anchor="start" font-weight="650">inbound_events</text>
+<text x="457" y="92" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">id</text>
+<text x="752" y="92" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">PK</text>
+<text x="457" y="119" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">platform_event_id</text>
+<text x="752" y="119" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">UK¹</text>
+<text x="457" y="146" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">kind</text>
+<text x="457" y="173" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">processed_at</text>
+<rect x="442" y="272" width="325" height="255" rx="9" fill="#1a222c" stroke="#649aff" stroke-width="1.7"/>
+<rect x="443" y="273" width="323" height="48" rx="8" fill="#202c3b" stroke="none" stroke-width="0"/>
+<text x="457" y="303" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" fill="#e9eef5" text-anchor="start" font-weight="650">runs</text>
+<text x="457" y="342" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">id</text>
+<text x="752" y="342" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">PK</text>
+<text x="457" y="369" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">version_id</text>
+<text x="752" y="369" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">FK</text>
+<text x="457" y="396" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">trigger_event_id</text>
+<text x="752" y="396" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">FK, UK</text>
+<text x="457" y="423" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">contact_id</text>
+<text x="457" y="450" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">post_id</text>
+<text x="457" y="477" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">status</text>
+<text x="457" y="504" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">current_step</text>
+<rect x="860" y="22" width="325" height="201" rx="9" fill="#1a222c" stroke="#649aff" stroke-width="1.7"/>
+<rect x="861" y="23" width="323" height="48" rx="8" fill="#202c3b" stroke="none" stroke-width="0"/>
+<text x="875" y="53" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" fill="#e9eef5" text-anchor="start" font-weight="650">waits</text>
+<text x="875" y="92" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">id</text>
+<text x="1170" y="92" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">PK</text>
+<text x="875" y="119" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">run_id</text>
+<text x="1170" y="119" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">FK</text>
+<text x="875" y="146" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">status</text>
+<text x="875" y="173" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">expires_at</text>
+<text x="875" y="200" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">claimed_by_event_id</text>
+<text x="1170" y="200" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#649aff" text-anchor="end" font-weight="650">FK, UK</text>
+<rect x="860" y="338" width="325" height="255" rx="9" fill="#1a222c" stroke="#48c4b6" stroke-width="1.7"/>
+<rect x="861" y="339" width="323" height="48" rx="8" fill="#1c3031" stroke="none" stroke-width="0"/>
+<text x="875" y="369" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="21" fill="#e9eef5" text-anchor="start" font-weight="650">actions</text>
+<text x="875" y="408" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">id</text>
+<text x="1170" y="408" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#48c4b6" text-anchor="end" font-weight="650">PK</text>
+<text x="875" y="435" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">run_id</text>
+<text x="1170" y="435" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="14" fill="#48c4b6" text-anchor="end" font-weight="650">FK</text>
+<text x="875" y="462" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">step_index</text>
+<text x="875" y="489" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">status</text>
+<text x="875" y="516" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">attempts</text>
+<text x="875" y="543" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">claim_id</text>
+<text x="875" y="570" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#e9eef5" text-anchor="start" font-weight="500">maybe_sent_at</text>
+<path d="M186 196 V272" fill="none" stroke="#649aff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="202" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#649aff" text-anchor="start" font-weight="500">1</text>
+<text x="202" y="257" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#649aff" text-anchor="start" font-weight="500">N</text>
+<path d="M349 358 H442" fill="none" stroke="#649aff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="360" y="346" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#649aff" text-anchor="start" font-weight="500">1</text>
+<text x="431" y="346" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#649aff" text-anchor="end" font-weight="500">N</text>
+<path d="M605 196 V272" fill="none" stroke="#649aff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="620" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#649aff" text-anchor="start" font-weight="500">1</text>
+<text x="620" y="257" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#649aff" text-anchor="start" font-weight="500">0..1</text>
+<path d="M767 113 H860" fill="none" stroke="#649aff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="775" y="102" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#649aff" text-anchor="start" font-weight="500">0..1</text>
+<text x="853" y="102" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="15" fill="#649aff" text-anchor="end" font-weight="500">0..1</text>
+<path d="M767 320 H813 V214 H860" fill="none" stroke="#649aff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="778" y="308" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#649aff" text-anchor="start" font-weight="500">1</text>
+<text x="851" y="202" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#649aff" text-anchor="end" font-weight="500">N</text>
+<path d="M767 441 H860" fill="none" stroke="#48c4b6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="778" y="429" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#48c4b6" text-anchor="start" font-weight="500">1</text>
+<text x="850" y="429" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#48c4b6" text-anchor="end" font-weight="500">N</text>
+<text x="442" y="578" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#a4b0bf" text-anchor="start" font-weight="500">PK  Primary key</text>
+<text x="442" y="603" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#a4b0bf" text-anchor="start" font-weight="500">FK  Foreign key</text>
+<text x="442" y="628" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', monospace" font-size="17" fill="#a4b0bf" text-anchor="start" font-weight="500">UK  Unique key</text>
+<text x="442" y="653" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#a4b0bf" text-anchor="start" font-weight="500">¹ Unique per account</text>
+</svg>

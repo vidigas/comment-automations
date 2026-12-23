@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 682" width="1080" height="682" role="img" aria-labelledby="title desc"><title id="title">Automation engine architecture</title><desc id="desc">Platform events are persisted once. The engine starts or resumes a run and atomically updates its state and queues outbound actions in PostgreSQL. The sender claims actions and calls the platform outside the transaction. Results advance or fail the run; timeouts expire waits.</desc><defs>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#728196"/></marker>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#649aff"/></marker>
+<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#48c4b6"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#71cf8a"/></marker>
+<marker id="amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#efb75f"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#f0838c"/></marker>
+</defs>
+<rect x="1" y="1" width="1078" height="680" rx="18" fill="#11161c" stroke="#34414e" stroke-width="1.5"/>
+<rect x="340" y="25" width="400" height="66" rx="10" fill="#1a222c" stroke="#728196" stroke-width="1.8"/>
+<text x="540.0" y="54.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="23" fill="#e9eef5" text-anchor="middle" font-weight="650">Platform layer</text>
+<text x="540.0" y="80.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18" fill="#a4b0bf" text-anchor="middle" font-weight="500">Incoming comment or message</text>
+<path d="M540 91 V116" fill="none" stroke="#728196" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#gray)"/>
+<rect x="340" y="117" width="400" height="76" rx="10" fill="#182b46" stroke="#649aff" stroke-width="1.8"/>
+<text x="540.0" y="151.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="23" fill="#e9eef5" text-anchor="middle" font-weight="650">Durable event inbox</text>
+<text x="540.0" y="177.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18" fill="#a4b0bf" text-anchor="middle" font-weight="500">inbound_events · save once</text>
+<path d="M540 193 V218" fill="none" stroke="#649aff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="557" y="211" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#a4b0bf" text-anchor="start" font-weight="500">start / resume</text>
+<rect x="244" y="220" width="592" height="161" rx="12" fill="#182b46" stroke="#649aff" stroke-width="2.0"/>
+<text x="540" y="248" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#649aff" text-anchor="middle" font-weight="700">ATOMIC POSTGRESQL TRANSITION</text>
+<text x="540" y="272" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="17" fill="#a4b0bf" text-anchor="middle" font-weight="500">Engine: events · steps · results</text>
+<rect x="262" y="290" width="266" height="72" rx="10" fill="#1a304c" stroke="#649aff" stroke-width="1.8"/>
+<text x="395.0" y="322.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#e9eef5" text-anchor="middle" font-weight="650">Run + wait state</text>
+<text x="395.0" y="348.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18" fill="#a4b0bf" text-anchor="middle" font-weight="500">Update together</text>
+<rect x="552" y="290" width="266" height="72" rx="10" fill="#1a304c" stroke="#649aff" stroke-width="1.8"/>
+<text x="685.0" y="322.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="21" fill="#e9eef5" text-anchor="middle" font-weight="650">Queued action</text>
+<text x="685.0" y="348.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18" fill="#a4b0bf" text-anchor="middle" font-weight="500">actions table (outbox)</text>
+<rect x="24" y="242" width="185" height="94" rx="10" fill="#342a1a" stroke="#efb75f" stroke-width="1.8"/>
+<text x="116.5" y="285.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="20" fill="#e9eef5" text-anchor="middle" font-weight="650">Timeout job</text>
+<text x="116.5" y="311.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18" fill="#a4b0bf" text-anchor="middle" font-weight="500">Expire old waits</text>
+<path d="M209 289 H244" fill="none" stroke="#efb75f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#amber)"/>
+<path d="M540 381 V419" fill="none" stroke="#649aff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#blue)"/>
+<text x="554" y="407" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#a4b0bf" text-anchor="start" font-weight="500">claim queued action</text>
+<rect x="340" y="420" width="400" height="82" rx="10" fill="#153431" stroke="#48c4b6" stroke-width="1.8"/>
+<text x="540.0" y="457.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="23" fill="#e9eef5" text-anchor="middle" font-weight="650">Sender worker</text>
+<text x="540.0" y="483.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18" fill="#a4b0bf" text-anchor="middle" font-weight="500">Claim · send · retry</text>
+<path d="M540 502 V538" fill="none" stroke="#48c4b6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#teal)"/>
+<text x="555" y="527" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#a4b0bf" text-anchor="start" font-weight="500">external call</text>
+<rect x="340" y="539" width="400" height="72" rx="10" fill="#1a222c" stroke="#728196" stroke-width="1.8"/>
+<text x="540.0" y="571.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="23" fill="#e9eef5" text-anchor="middle" font-weight="650">Platform layer</text>
+<text x="540.0" y="597.0" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="18" fill="#a4b0bf" text-anchor="middle" font-weight="500">Reply to comment / send DM</text>
+<path d="M740 461 H965 V279 H836" fill="none" stroke="#48c4b6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#teal)"/>
+<text x="955" y="389" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="19" fill="#48c4b6" text-anchor="end" font-weight="650">Send result</text>
+<text x="955" y="413" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#a4b0bf" text-anchor="end" font-weight="500">sent / failed</text>
+<path d="M965 279 V279" fill="none" stroke="#48c4b6" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="244" y="631" width="592" height="30" rx="6" fill="#151e27" stroke="#34414e" stroke-width="1"/>
+<text x="540" y="652" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'DejaVu Sans', sans-serif" font-size="16" fill="#a4b0bf" text-anchor="middle" font-weight="500">PostgreSQL is the queue; platform calls happen outside transactions.</text>
+</svg>

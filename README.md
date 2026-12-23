@@ -46,17 +46,7 @@ Instagram is the example in the brief, and its limits shaped the design:
 
 ## 3. Architecture
 
-```mermaid
-flowchart TD
-    P[Platform layer] -->|comment or message| E[Events<br/>start or resume a run]
-    E --> S[Steps<br/>do what the step says]
-    R[Results<br/>sent or failed] --> S
-    S --> DB[(Postgres<br/>runs, waits, actions)]
-    T[Timeouts<br/>expire old waits] --> DB
-    DB -->|next queued message| W[Sender<br/>claim, send, retry]
-    W -->|send| P
-    W --> R
-```
+![Architecture](docs/diagrams/architecture.svg)
 
 | Part | Job |
 |---|---|
@@ -71,89 +61,13 @@ The engine never calls a platform. It writes the message it wants to send to `ac
 
 ## 4. Example: the "pricing" automation
 
-```mermaid
-sequenceDiagram
-    actor U as Commenter
-    participant P as Platform
-    participant E as Automation engine
-    participant DB as Postgres
-
-    U->>P: Comments "pricing"
-    P->>E: Comment webhook
-    E->>DB: Save event, create run, queue public reply
-    E->>P: Reply "Sent you a DM!"
-    E->>DB: Create wait and queue DM in one transaction
-    E->>P: DM asking for email
-    Note over E,DB: Run is waiting. Nothing is running.
-    U->>P: Sends "ana@test.com"
-    P->>E: Message webhook
-    E->>DB: Claim wait, store email, queue link DM
-    E->>P: DM with link
-    E->>DB: Mark run completed
-```
+![Pricing flow](docs/diagrams/pricing-flow.svg)
 
 ## 5. Data model
 
 Full definitions are in [`schema.sql`](schema.sql).
 
-```mermaid
-erDiagram
-    automations ||--o{ automation_versions : "has versions"
-    automation_versions ||--o{ runs : "is executed by"
-    inbound_events ||--o| runs : "comment starts"
-    runs ||--o{ waits : "pauses on"
-    runs ||--o{ actions : "queues sends"
-    inbound_events |o--o| waits : "message claims"
-
-    automations {
-        bigint id PK
-        text account_id
-        text status "active, paused"
-        bigint current_version_id FK
-    }
-    automation_versions {
-        bigint id PK
-        bigint automation_id FK
-        int version
-        jsonb trigger
-        jsonb steps
-    }
-    inbound_events {
-        bigint id PK
-        text platform_event_id UK "unique per account"
-        text kind "comment, message"
-        timestamptz processed_at
-    }
-    runs {
-        bigint id PK
-        bigint version_id FK "never changes"
-        bigint trigger_event_id FK, UK
-        text contact_id
-        text post_id
-        text status
-        int current_step
-    }
-    waits {
-        bigint id PK
-        bigint run_id FK
-        text status "open, claimed, expired"
-        timestamptz expires_at
-        bigint claimed_by_event_id FK, UK
-    }
-    actions {
-        bigint id PK
-        bigint run_id FK
-        int step_index
-        text status
-        int attempts
-        uuid claim_id "changes on every claim"
-        timestamptz maybe_sent_at
-    }
-    account_limits {
-        text account_id PK
-        timestamptz expires_at
-    }
-```
+![Data model](docs/diagrams/data-model.svg)
 
 | Table | Holds | Constraint that matters |
 |---|---|---|
@@ -171,16 +85,7 @@ The rules live in the database, not only in application code, so two workers can
 
 **Run states**
 
-```mermaid
-stateDiagram-v2
-    [*] --> running: comment matches
-    running --> waiting: next step is a wait
-    waiting --> running: valid answer
-    waiting --> expired: deadline passed
-    running --> completed: no steps left
-    running --> failed: message could not be sent
-    waiting --> failed: question could not be sent
-```
+![Run states](docs/diagrams/run-states.svg)
 
 **Three rules keep runs correct:**
 
